@@ -1,0 +1,14 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# .NET
+*.pdb
+*.cache
+
+# OS
+.DS_Store
+Thumbs.db

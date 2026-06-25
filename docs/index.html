@@ -1,0 +1,463 @@
+<HTML>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+  <link rel="stylesheet" href="css/user_guide.css" type="text/css">
+ 
+ <Head>
+ 			 <Title>Otter Unit Test Framework User Guide</Title>
+ </Head>
+ <body>
+   <h1 align="center">Otter Unit Test Framework User Guide</h1>
+	 <h1 align="center">Version 00.06</h1>
+	 <center>
+	 <img src="./images/otter.jpg" alt="Application otter image" />
+		 <br/>
+	 </center>
+
+	 <h2>Index</h2>
+	 <a href="#Introduction">Introduction</a>
+	 <br/>
+	 <a href="#BigPicture">Big Picture</a>
+	 <br/>
+	 <a href="#SetUpBasicApplication">Setting Up a Basic Application</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp;<a href="#DownloadTheFramework">Downloading the Framework</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp;<a href="#OrganizingTheApplication">Organizing the Application</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;<a href="#CreatingAWindowsApplication">Creating a Windows Application</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;<a href="#AddingReference">Adding the Otter Unit Test .dll Reference</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp;<a href="#CreatingTestClasses">Creating Test Classes</a>
+	 <br/>
+	 &nbsp;&nbsp;&nbsp;&nbsp;<a href="#RunningTheFramework">Running the Framework</a>
+	 <br/>
+	 <a href="#UsingTheFramework">Using the Framework</a>
+	 <br/>
+	 <a href="#AssertMethods">Assert methods</a>
+	 <br/>
+	 <a href="#HandlingExceptionsExpectations">Handling Exceptions expectations</a>
+	 <br/>
+	 <a href="#WebApplicationIssues">Web Site Application Issues</a>
+	 <br/>
+	 <a href="#ContactInformation">Contact information</a>
+	 
+	 <h2><a name="Introduction"/>Introduction</h2>
+	 
+	 <p class="Paragraph"> 
+		 This document aims to explain how to use the <a href="http://otterunittest.sourceforge.net" target="_blank">Otter Unit Test Framework</a>. You will notice that this tool is quite similar to the <a href="http://www.junit.org/index.htm" target="_blank">JUnit Framework</a>. 		 Therefore, whoever is accustomed with <a href="http://www.junit.org/index.htm" target="_blank">JUnit</a> will have no problem adapting to this framework.
+	 </p>
+	 
+	 <p class="Paragraph">
+		This version has no Visual Studio Plug-in. The reason is simple: since MS Visual Studio now comes with a Unit Testing Framework, <a href="http://otterunittest.sourceforge.net" target="_blank">Otter Unit Test Framework</a> serves no purpose for this IDE. However, the Express editions (Web Developer, and C# Developer) have no Unit Testing Framework. Therefore, this version and the next ones will focus on these IDEs. Since they provide no Plug-in support, no such tool will be implemented. Therefore, the only manner the <a href="http://otterunittest.sourceforge.net" target="_blank">Otter Unit Test Framework</a> is to be executed is by creating a Window App Project in the Solution, as it is described next.
+	 </p>
+	 
+	 <p class="Paragraph">
+		Moreover, this version was complied using Microsoft .NET Framework 4.0, so new APIs and standards of this version can be used accordingly.
+	 </p>
+
+	 
+	 <h2><a name="BigPicture"/>Big Picture</h2>
+	 
+	 <p class="Paragraph">
+		Here is how you put this framework to work: create a Windows Application within the solution being tested. In this application, register the Test classes and execute the framework. This is done programmatically. 
+	 </p>
+	
+  <p class="Paragraph">
+      By doing so, all solution context is used since the tests are placed as a new application in the solution. As a drawback, one has to program the tests insertion in the framework and its execution. This however, is a quite easy to do, as described further in this material. Moreover, Web Applications will not have its container contextualized when the tests are run. Thus, the Tests will not have access to Session, Requests or things of this kind. See it like that: the application will be executed as if it were a Desktop app.
+  </p> 
+	 
+	 <h2><a name="SetUpBasicApplication"/>Setting Up a Basic Application</h2>
+	 
+	 <p class="Paragraph">
+		Now, a detailed explanation on how to use the framework will be given. In order to ease the learning process, the explanation will be based on an small example which you can get by clicking <a href="./resources/OtterUsageSample.zip">here</a>.
+	 </p>
+	 
+	 <h3><a name="DownloadTheFramework"></a> Downloading the Framework</h3>
+	 
+	 <p class="Paragraph"> 
+		Go to the <a href="http://sourceforge.net/projects/otterunittest/" target="_blank">sourceforge project web site</a>, and download the Otter Unit Test Framework version 00.04. 
+	 </p>
+	 
+	 <h3><a name="OrganizingTheApplication"></a>Organizing the Application</h3>
+	 
+	 <p class="Paragraph">
+  	 As mentioned before, in order run the application, have to create a Windows Application project, programmatically add the Test classes to the framework and launch it. Here   	 both manners are presented in details. 
+	 </p> 
+	 
+	 <h4><a name="CreatingAWindowsApplication"></a>Creating a Windows Application</h4>
+	 
+	 <p class="Paragraph">
+  	 Follow the steps below in order to add a Windows Application Solution to your
+		 application. Note that the sample application (OtterUsageSample) already had 
+		 this implemented as its only project.		 
+	 </p>
+	 
+	 <ol class="List">
+  	 <li>
+  		 Open the application to be tested;
+		 </li>
+		 <li>
+  		 Select the <b>Solution Explorer View</b>;
+		 </li>
+		 <li>
+  		 Right-click in the <b>Solution</b>, select the option <b>Add...</b> and click
+			 <b>New Project...</b>;
+		 </li>
+		 <li>
+  		 Choose the <b>Windows Application</b> project-type, write the name OtterUsageSample
+  		 in the <b>Name</b> text field and press ENTER;
+		 </li>
+	 </ol>
+	 
+	 <h4><a name="AddingReference"></a>Adding the Otter Unit Test .dll Reference</h4>
+	 
+	 <p class="Paragraph">
+  	 Here the OterUsageSample application will be used to demonstrate the procedure.
+  	 In order to add the OtterUnitTestFramework.dll as a reference to the application, 
+		 right-click in the OtterUsageSample application and select <b>Add Reference...</b>. 
+		 Then select the <b>Browse</b> tab and fetch the OtterUnitTestFramework.dll. 
+		 In the sample application you can find the OtterUnitTestFramework.dll at the 
+		 <i>lib</i> directory. In the .zip file you downloaded from Sourceforge you
+		 can find the OtterUnitTestFramework.dll at: <i>./bin/dll</i>.  
+	 </p>
+	 
+	 <h3><a name="CreatingTestClasses"/>Creating Test Classes</h3>
+	 
+	 <p class="Paragraph">
+  	 Now that the framework is set up, it is time to create a Test
+  	 class. In the sample application, it was created in the directory <i>test</i>
+		 and was called <i>TestCaseSample.cs</i>. The implementation is shown in
+		 <a href="#Figure1">Figure 1</a>.  
+	 </p>
+	 
+	 <img border="1" src="./images/TestCaseSampleClass.jpg" alt="OtterUsageSample.test.TestCaseSample class"><a name="Figure1"/></img>
+	 <br/>
+	 <b>Figure 1: Implementation of TestCaseTemplate</b>  
+	 
+	 <p class="Paragraph">
+  	 Note that the class TestCaseSample implements <i>OtterUnitTestFramework.Public.Test.TestCaseTemplate</i>.
+  	 By doing so, the implemented class is considered a Test Case class. After that,
+  	 test methods are needed. In order to create them, make methods which follow the rules
+  	 below:
+	 </p>	 
+	 
+	 <ul class="List">
+  	 <li>Must be public;</li>
+		 <li>Must return void;</li>
+		 <li>Must have no parameters;</li>
+		 <li>Must start its name with 'TestCase' - case sensitive (e.g.: TestCaseUser, TestCaseCorrectAddress, etc.);</li>
+	 </ul>
+	 
+	 <p class="Paragraph">
+  	 Note that there is nothing unusual about the implemented methods (tester-methods). 
+		 They simply call other methods - the ones to be tested. Also observe that <i>OtterUnitTestFramework.Public.Assert</i>
+  	 class calls several static methods. They serve the purpose of testing expressions. 
+  	 For instance, if you call <i>Assert.IsTrue(EXPRESSION></i> and the tested 
+  	 EXPRESSION is false, the tester-method will fail (otherwise it will succeed). 
+		 This is how methods, or their results are tested, they are evaluated as an 
+		 expression.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 See in <a href="#Figure1">Figure 1</a> that the method <i>TestCaseExecuteMethod</i>
+  	 runs the method <i>DoNothing</i> of the class <i>Sample</i>. In case no exception
+  	 is thrown, the test will pass, otherwise it will fail. Note that the method
+  	 <i>DoNothing</i> was tested.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 Again, in <a href="#Figure1">Figure 1</a> the method <i>TestCasePassAssertions</i>
+  	 makes several assertions using <i>Assert</i> methods. In case all of them pass,
+  	 the test will succeed, otherwise it will fail. In this case, all evaluated expressions
+  	 are successful resulting in a tester-method which has passed. Again, observe that
+		 methods (and object values) called by the <i>Assert</i> methods were tested.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 On the other hand, the method <i>TestCaseFailAssertions</i> executes only faulty
+  	 assertions. This obviously will result in a test failure.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 An interesting tester-method is the <i>TestCaseExpectException</i>. Its goal
+  	 is to test a method which throws an exception, more specifically, <i>SampleException</i>.
+  	 In case <i>SampleException</i> is thrown the method passes, otherwise it fails.
+		 Thus, in this case the test is successful. 
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 You should have observed that the there are two methods which do not follow
+  	 the tester-methods rules - they are the <i>StartUp</i> and <i>TearDown</i>
+  	 methods. You must have also perceived that they are overridden methods. They have
+  	 the following purpose. 
+	 </p>
+	 
+	 <ul class="List">
+     <li><i>StartUp</i> is always executed before each tester-method is run.</li>
+		 <li><i>TearDown</i> is always executed after each tester-method is run.</li>
+   </ul>
+	 
+	 <p class="Paragraph">
+  	 Note that in the example of <a href="#Figure1">Figure 1</a> the <i>Startup</i>
+  	 method always creates an instance of <i>Sample</i> whereas the <i>TearDown</i>
+  	 set it to null. In real-life-testing-situations, these methods are useful for
+  	 opening and closing resources which are used in every tester-method.
+	 </p>
+	 
+	 <h3><a name="RunningTheFramework"/>Running the Framework</h3>
+	 
+	 <p class="Paragraph">
+  	 Register all Test classes in the framework and then execute it. This is pretty straightforward
+		 as displayed in <a href="#Figure2">Figure 2</a>.	 
+	 </p>
+	 
+	 <img src="./images/ProgramClass.jpg" alt="OtterUsageSample.Program Class" border="1"><a name="Figure2"/></img>
+	 <br/>
+	 <b>Figure 2: Registration of Test classes and framework execution</b>
+	 
+	 <p class="Paragraph">
+  	 In <a href="#Figure2">Figure 2</a> <i>app</i> instance was retrieved from a Factory (singleton
+  	 element). Also, see that the Test class were registered simply by using the
+  	 property <i>TestRegistration</i> which has the register method <i>RegisterTest</i>.
+  	 Finally, the application was executed using the method <i>ExecuteApplication</i>.
+		 Note that these steps were taken in the <i>Main</i> method. 
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 Now you need to run the application. In order to do so, right-click on the 
+  	 OtterUsageSample project, click <b>Debug</b> and <b>Start new instance</b>.
+  	 This will launch the Otter Unit Test Framework. The explanation on how to
+  	 interact with the application is given in the next topic. 
+	 </p>
+	 
+	 <h2><a name="UsingTheFramework"></a> Using the Framework</h2>
+	 
+	 <p class="Paragraph">
+  	 In this session it is described how to use the Otter Unit Test Framework. You
+  	 will notice that the interface is quite intuitive and its usage is quite simple.
+		 <a href="#Figure3">Figure 3</a> shows the application.
+	 </p>
+	 
+	 <img src="./images/ApplicationView.jpg" alt="Otter Unit Test Application" ><a name="Figure3"/></img>
+	 <br/>
+	 <b>Figure 3: Framework</b>
+	 
+	 <p class="Paragraph">
+  	 As you can see in <a href="#Figure3">Figure 3</a>, you have the option of 
+		 selecting and unselecting the tests to be run by checking or unchecking the 
+		 check boxes for each test, respectively. Also, note that you can check 
+		 and uncheck all tests by clinking "Select All" or "Unselect All" respectively. 
+		 In addition to that, you can see in each row of the shown table: the test class, 
+		 class method and the test status. Note the list box which is open, displaying 
+		 the Test class name. In case you wish to execute tests related only to one class, 
+		 select it, if you want to run tests from all classes, choose the empty option 
+		 (first one). Finally, in order to start the tests, click "Start Test" and 
+		 should you want to quit the framework, click "Close".
+	 </p>
+	 
+	 <img src="./images/ApplicationExecution.jpg" alt="Display after the tests were executed" ><a name="Figure4"/></img>
+	 <br/>
+	 <b>Figure 4: Display after the tests were executed</b>
+	 
+	 <p class="Paragraph">
+  	 After a executing the test, something resembling <a href="#Figure4">Figure 4</a>
+  	 is displayed. Observe that the statistics of the tests execution are listed in
+  	 the OK message. In <a href="#Figure5">Figure 5</a>, you can see the results
+		 of the tests execution without the OK message. Note that are tests which have
+		 passed and others which have not. All of them represent the ones in the sample 
+		 application mentioned before.
+	 </p>
+	 
+	 <img src="./images/ApplicationTestsResult.jpg" alt="Tests Results" ><a name="Figure5"/></img>
+	 <br/>
+	 <b>Figure 5: Tests execution result</b>
+	 
+	 <p class="Paragraph">
+  	 In <a href="#Figure5">Figure 5</a> you can also see a log in the middle-below
+  	 part of the panel. This log shows all information regarding tests execution (i.e.
+  	 tests which have passed, tests which have not passed and the reason for that).
+	 </p>
+	 
+	 <img src="./images/TestLogMessage.jpg" alt="Tests log message" ><a name="Figure6"/></img>
+	 <br/>
+	 <b>Figure 6: Test message after its execution</b>
+	 
+	 <p class="Paragraph">
+  	 Another way to see test messages is the following: double-click the row of 
+		 a certain executed test and a screen like <a href="#Figure6">Figure 6</a> 
+		 is displayed.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 This covers framework functionalities. As you may have noticed, it is quite
+  	 straightforward to use the Otter Unit Test Framework which is the main goal of
+  	 this framework: to be simple. Next, will be covered all <i>Assert</i> methods
+		 and the possibilities for the <i>ExpectedException</i> tag.
+	 </p>
+	 
+	 <h2><a name="AssertMethods"></a> Assert methods</h2> 
+	 
+	 <p class="Paragraph">
+  	 <i>Assert</i> methods basically test methods and their results by applying a
+  	 condition (e.g.: is true, is false, is null, etc.). Below are all <i>Assert</i>
+		 methods and their usage.
+	 </p>
+	 
+	 <ul class="List">
+     <li>
+  		 <i>public static void AreEqual(Object firstElement, Object secondElement)</i>:
+  		 The test passes in case both objects (method's parameters) are equal, otherwise
+			 it fails;
+		 </li>
+		 <li>
+  		 <i>public static void AreEqual(Object firstElement, Object secondElement, String errorMessage)</i>:
+  		 The test passes in case both objects (method's parameters) are equal, otherwise
+			 it fails displaying the <i>String errorMessage</i>;
+		 </li>
+		 <li>
+  		 <i>public static void AreNotEqual(Object firstElement, Object secondElement)</i>:
+  		 The test passes in case the objects being compared (method's parameters) are different,
+			 otherwise fails.
+		 </li>
+		 <li>
+  		 <i>public static void AreNotEqual(Object firstElement, Object secondElement, String errorMessage)</i>:
+  		 The test passes in case the objects being compared (method's parameters) are different,
+			 otherwise fails showing the <i>String errorMessage</i>.
+		 </li>
+		 <li>
+  		 <i>public static void AreReferencesEqual(Object firstElement, Object secondElement)</i>:
+  		 The test passes in case both objects (method's parameters) refers to the same object, otherwise
+			 it fails;
+		 </li>
+		 <li>
+  		 <i>public static void AreReferencesEqual(Object firstElement, Object secondElement, String errorMessage)</i>:
+  		 The test passes in case both objects (method's parameters) refers to the same object, otherwise
+			 it fails showing the <i>String errorMessage</i>;
+		 </li>
+		 <li>
+  		 <i>public static void AreReferencesNotEqual(Object firstElement, Object secondElement)</i>:
+  		 The test passes in case both objects (method's parameters) do not refer to the same object, otherwise
+			 it fails;
+		 </li>
+		 <li>
+  		 <i>public static void AreReferencesNotEqual(Object firstElement, Object secondElement, String errorMessage)</i>:
+  		 The test passes in case both objects (method's parameters) do not refer to the same object, otherwise
+			 it fails showing the <i>String errorMessage</i>;
+		 </li>
+		 <li>
+  		 <i>public static void IsGreater(IComparable expectedGreater, IComparable expectedLess)</i>:
+  		 The test passes in case <i>IComparable expectedGreater</i> is higher than <i>IComparable expectedLess</i>, otherwise
+			 it fails. The "is higher" term means that by implementing the IComparable interface it can be
+       determined whether an object is higher (greater) than another;
+		 </li>
+		 <li>
+  		 <i>public static void IsGreater(IComparable expectedGreater, IComparable expectedLess, String errorMessage)</i>:
+  		 The test passes in case <i>IComparable expectedGreater</i> is higher than <i>IComparable expectedLess</i>, otherwise
+			 it fails displaying the <i>String errorMessage</i>. The "is higher" term means that by implementing the IComparable interface it can be
+       determined whether an object is higher (greater) than another;
+		 </li>
+		 <li>
+  		 <i>public static void IsLess(IComparable expectedLess, IComparable expectedGreater)</i>:
+  		 The test passes in case <i>IComparable expectedLess</i> comes before (is less/smaller/etc.) the <i>IComparable expectedGreater</i>, otherwise
+			 it fails. The "comes first" term means that by implementing the IComparable interface it can be
+       determined whether an object comes first/is smaller/is less than another;
+		 </li>
+		 <li>
+  		 <i>public static void IsLess(IComparable expectedLess, IComparable expectedGreater, String errorMessage)</i>:
+  		 The test passes in case <i>IComparable expectedLess</i> comes before (is less/smaller/etc.) the <i>IComparable expectedGreater</i>, otherwise
+			 it fails displaying the <i>String errorMessage</i>. The "comes first" term means that by implementing the IComparable interface it can be
+       determined whether an object comes first/is smaller/is less than another;
+		 </li>
+		 <li>
+  		 <i>public static void Fail(Exception exception)</i>: Fails the test and show
+  		 information regarding the exception entered as the parameter.
+		 </li>
+		 <li>
+  		 <i>public static void Fail(string message)</i>: Fails the test and show the
+  		 message entered as the method's parameter.
+		 </li>
+		 <li>
+  		 <i>public static void IsNotNull(Object expression)</i>: The test passes in case
+  		 the method's parameter is not null, otherwise it fails.
+		 </li>
+		 <li>
+  		 <i>public static void IsNotNull(Object expression, String errorMessage)</i>: The test passes in case
+  		 the method's parameter is not null, otherwise it fails displaying the <i>String errorMessage</i>.
+		 </li>
+		 <li>
+  		 <i>public static void IsNull(Object expression)</i>: The test passes in case the
+  		 method's parameter is null, otherwise it fails.
+		 </li>
+		 <li>
+  		 <i>public static void IsNull(Object expression, String errorMessage)</i>: The test passes in case the
+  		 method's parameter is null, otherwise it fails displaying the <i>String errorMessage</i>.
+		 </li>
+		 <li>
+  		 <i>public static void IsTrue(bool expression)</i>: The test passes in case the
+			 method's expression is true, otherwise it fails.
+		 </li>
+		 <li>
+  		 <i>public static void IsTrue(bool expression, String errorMessage)</i>: The test passes in case the
+			 method's expression is true, otherwise it fails depicting the <i>String errorMessage</i>.
+		 </li>
+		 <li>
+  		 <i>public static void ShowMessage(string message)</i>: This method does not
+			 evaluate any expression. It shows a dialog box displaying the message entered
+			 as the method's parameter.
+		 </li>
+   </ul>
+	 
+	 <h2><a name="HandlingExceptionsExpectations"></a> Handling Exceptions expectations</h2>
+	 
+	 <p class="Paragraph">
+  	 A common situation of testing is to verify whether a method throws an exception.
+  	 In this framework this can be verified with the aid of the method tag <i>ExpectedException</i>.
+		 Suppose you have the method <i>ThrowSampleException</i> and in order to 
+		 successfully test this method, the <i>SampleException</i> must be thrown.
+		 Therefore, to program this test, call <i>ThrowSampleException</i> within the tester-method and mark it
+		 (the tester-method) with the tag <i>ExpectedException(typeof(SampleException)</i> as
+		 shown in <a href="#Figure1">Figure 1</a>. By doing this, the test will pass
+		 in case an exception of type (<i>typeof</i>) <i>SampleException</i> is thrown
+		 and fail otherwise. 
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 One important observation about the <i>ExpectedException</i> tag the following. Consider
+  	 the example just given above. In case an exception which has inherited from <i>SampleException</i>
+  	 was thrown, the test would still have succeeded because inheritance is considered
+  	 when using the <i>ExpectedException</i> tag.
+	 </p>
+	 
+	 <p class="Paragraph">
+  	 You should also be aware that you can enter several exceptions within the <i>ExpectedException</i>
+  	 tag, For instance, if you make a tester-method with the following tag: 
+  	 <i>ExpectedException(new Type[] { typeof(OtherException), typeof(SampleException) })</i>,
+  	 then if either OtherException, SampleException or any inherited exception
+  	 were thrown, the test would be successful, otherwise it would fail.
+	 </p>
+	 
+	 <h2><a name="WebApplicationIssues"/>Web Site Application Issues</h2>
+	 
+	 <p class="Paragraph">
+		It is not possible to use this framework with Web Site Applications, because no .DLL is created. Therefore, to unit test Web Applications, create Web Applications instead of Web Site ones. Note that when testing them, no Context such as: Session, Requests and so on are, provided.
+	 </p>
+	 
+	 <h2><a name="ContactInformation"></a>Contact information</h2>
+	 
+	 <p class="Paragraph">
+  	 If you wish to send any comments, suggestions, etc., please feel free
+  	 to do so by e-mail (link below).
+		 </br>
+		 <center>
+  		 <a href="mailto:otterunittestframework@gmail.com"><img src="./images/email.gif" alt="e-mail contact: otterunittestframework@gmail.com" /></a> 
+		 </center>
+	 </p>
+	 
+	 
+	 <br/><br/>
+	 ___________________________________________________________<br/>
+	 &copy;Copyright - 2007 - All rights reserved by Eduardo Antonio Cecilio Fernandes Fernandes
+	 
+ </body>
+</HTML>
